@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Discover — OutreachPilot</title>
+    <meta
+      name="description"
+      content="Search by industry, location and partnership type. OutreachPilot normalises root domains, filters directories and deduplicates leads automatically."
+    />
+    <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin />
+    <link rel="dns-prefetch" href="https://d8j0ntlcm91z4.cloudfront.net" />
+    <script src="/js/auth.js?v=20261204e"></script>
+    <script src="/js/router.js?v=20261204e" defer></script>
+    <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/app.css?v=20261204e" />
+  </head>
+  <body class="app workspace-page">
+    <!-- Aura background: dual-buffer crossfade so the video never stops or hard-cuts.
+         Two stacked <video class="bg-vid"> elements crossfade every 1.2s. -->
+    <div class="fixed-bg-video" aria-hidden="true">
+      <video id="aura-bg-a" class="bg-vid is-active" autoplay muted playsinline preload="auto"
+             disablepictureinpicture disableremoteplayback
+             src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4"></video>
+      <video id="aura-bg-b" class="bg-vid" muted playsinline preload="auto"
+             disablepictureinpicture disableremoteplayback
+             src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4"></video>
+      <div class="bg-scrim"></div>
+    </div>
+
+    <svg class="aura-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="c3-noise">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
+          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0" />
+          <feComposite in2="SourceGraphic" operator="in" result="noise" />
+          <feBlend in="SourceGraphic" in2="noise" mode="multiply" />
+        </filter>
+        <filter id="c3-noise-pricing">
+          <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" stitchTiles="stitch" />
+          <feComponentTransfer><feFuncA type="linear" slope="0.075" /></feComponentTransfer>
+          <feComposite in2="SourceGraphic" operator="in" result="noise" />
+          <feBlend in="SourceGraphic" in2="noise" mode="overlay" />
+        </filter>
+      </defs>
+    </svg>
+    <script src="/js/bg-video.js?v=20261204e" defer></script>
+
+    <header id="nav"></header>
+
+    <main id="app-content" data-page="discover" class="discover-shell page-shell">
+      <header class="discover-head">
+        <p class="eyebrow section-eyebrow anim-hero-h1">
+          <span class="dot-mark"></span>Discovery engine
+          <span class="ai-native">Live web search</span>
+        </p>
+        <h1 class="discover-title anim-hero-h1">
+          <span>Find companies.</span>
+          <span class="animate-shiny">Build your pipeline.</span>
+        </h1>
+        <p class="discover-sub anim-hero-p">
+          Search by industry, location, and partnership type. OutreachPilot normalizes root
+          domains, filters out directories, and deduplicates leads automatically.
+        </p>
+      </header>
+
+      <div class="discover-grid">
+        <section class="liquid-glass discover-panel anim-hero-cta" aria-labelledby="form-title">
+          <h2 id="form-title" class="results-title">New discovery</h2>
+          <form id="discover-form" class="discover-form" novalidate>
+            <div class="field">
+              <label class="label" for="industry">Target industry</label>
+              <input
+                id="industry"
+                class="discover-input"
+                name="industry"
+                type="text"
+                required
+                minlength="2"
+                maxlength="80"
+                placeholder="e.g. fintech startups, B2B SaaS, robotics"
+                autocomplete="off"
+              />
+              <div class="preset-row" id="industry-presets" aria-label="Industry presets"></div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="location">Location (optional)</label>
+              <input
+                id="location"
+                class="discover-input"
+                name="location"
+                type="text"
+                maxlength="60"
+                placeholder="e.g. Bangalore, Mumbai, Pune, Delhi NCR"
+                autocomplete="off"
+              />
+              <div class="preset-row" id="location-presets" aria-label="Location presets"></div>
+            </div>
+
+            <fieldset class="leadtype-group">
+              <legend class="label">Partnership type</legend>
+              <div class="leadtype-cards" id="leadtype-cards" role="radiogroup"
+                   aria-label="Partnership type"></div>
+            </fieldset>
+
+            <div id="form-error" role="alert"></div>
+
+            <div class="discover-actions">
+              <button class="pill-btn" id="discover-submit" type="submit">
+                <span id="submit-label">Find leads</span>
+                <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+                <span class="spinner" id="submit-spinner" hidden></span>
+              </button>
+              <p class="discover-note">
+                Respects robots.txt · Excludes LinkedIn &amp; directory sites · Deduplicates by root domain
+              </p>
+            </div>
+          </form>
+        </section>
+
+        <aside class="liquid-glass discover-panel" id="discover-results" aria-live="polite"></aside>
+      </div>
+    </main>
+
+    <footer id="footer"></footer>
+    <script type="module" src="/js/discover.js?v=20261204e" data-page-module="discover"></script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lead — OutreachPilot</title>
+    <script src="/js/auth.js?v=20261204e"></script>
+    <script src="/js/router.js?v=20261204e" defer></script>
+    <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin />
+    <link rel="dns-prefetch" href="https://d8j0ntlcm91z4.cloudfront.net" />
+    <link rel="stylesheet" href="/css/app.css?v=20261204e" />
+  </head>
+  <body class="app workspace-page">
+    <!-- Aura background: dual-buffer crossfade so the video never stops or hard-cuts.
+         Two stacked <video class="bg-vid"> elements crossfade every 1.2s. -->
+    <div class="fixed-bg-video" aria-hidden="true">
+      <video id="aura-bg-a" class="bg-vid is-active" autoplay muted playsinline preload="auto"
+             disablepictureinpicture disableremoteplayback
+             src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4"></video>
+      <video id="aura-bg-b" class="bg-vid" muted playsinline preload="auto"
+             disablepictureinpicture disableremoteplayback
+             src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4"></video>
+      <div class="bg-scrim"></div>
+    </div>
+
+    <svg class="aura-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="c3-noise">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
+          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0" />
+          <feComposite in2="SourceGraphic" operator="in" result="noise" />
+          <feBlend in="SourceGraphic" in2="noise" mode="multiply" />
+        </filter>
+        <filter id="c3-noise-pricing">
+          <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" stitchTiles="stitch" />
+          <feComponentTransfer><feFuncA type="linear" slope="0.075" /></feComponentTransfer>
+          <feComposite in2="SourceGraphic" operator="in" result="noise" />
+          <feBlend in="SourceGraphic" in2="noise" mode="overlay" />
+        </filter>
+      </defs>
+    </svg>
+    <script src="/js/bg-video.js?v=20261204e" defer></script>
+    <header id="nav"></header>
+    <main id="app-content" data-page="lead" class="container stack-6 page-shell">
+      <div id="lead"></div>
+    </main>
+    <footer id="footer"></footer>
+    <script type="module" src="/js/lead.js?v=20261204e" data-page-module="lead"></script>
+  </body>
+</html>

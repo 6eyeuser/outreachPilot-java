@@ -1,0 +1,470 @@
+/* ============================================================ demo login ====
+   Split-screen kinetic typography on the left, liquid-glass sign-in on the
+   right. Everything inherits the Aura tokens from app.css. */
+
+body.login-page {
+  background-color: var(--bg);
+}
+
+.login-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1120px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------- showcase */
+.login-showcase { min-width: 0; }
+
+.login-brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.login-brand { text-decoration: none; }
+.login-brand svg { width: 1.85rem; height: 1.85rem; fill: #fff; }
+
+/* The wave is bright where it crosses the copy: a soft shadow keeps it legible. */
+.login-brand .brand-name,
+.login-eyebrow,
+.login-headline,
+.ticker-item {
+  text-shadow: 0 1px 24px rgba(0, 0, 0, 0.6), 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.login-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.login-badge::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #00d2ff;
+  box-shadow: 0 0 8px rgba(0, 210, 255, 0.8);
+}
+
+.login-eyebrow {
+  margin-top: 2.2rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.login-headline {
+  margin: 0.9rem 0 0;
+  font-size: clamp(2.9rem, 6vw, 4.6rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+
+.type-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.type-reveal {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 110%, 0);
+  animation: typeSlideUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--d, 0s);
+  will-change: transform, opacity;
+}
+@keyframes typeSlideUp {
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+/* The shared shimmer dips to near-black; the gate headline needs to stay legible
+   over the bright wave, so it keeps a brighter band and a soft cyan bloom. */
+.login-headline .animate-shiny {
+  display: inline-block;
+  line-height: 1;
+  filter: none;
+  background-image: linear-gradient(
+    to right,
+    #0f5a72 0%,
+    #00d2ff 20%,
+    #a4f4fd 42%,
+    #00d2ff 62%,
+    #0f5a72 100%
+  );
+  text-shadow: 0 0 48px rgba(0, 210, 255, 0.22);
+  animation-duration: 7s;
+}
+
+/* --------------------------------------------------------------- ticker */
+.ticker-viewport {
+  height: 1.75rem;
+  overflow: hidden;
+  margin-top: 1.5rem;
+  position: relative;
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+}
+.ticker-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.ticker-item {
+  display: block;
+  height: 1.75rem;
+  line-height: 1.75rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------------------------------------------------------- status pills */
+.login-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.9rem;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  animation: statusIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+@keyframes statusIn {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.login-status .status-pill {
+  gap: 7px;
+  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.74);
+  background: rgba(10, 12, 16, 0.55);
+}
+.status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #00d2ff;
+  box-shadow: 0 0 8px rgba(0, 210, 255, 0.75);
+  flex-shrink: 0;
+}
+
+/* ----------------------------------------------------------------- card */
+.login-panel {
+  min-width: 0;
+  opacity: 0;
+  animation: loginCardIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+@keyframes loginCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.login-card {
+  border-radius: 1.4rem;
+  padding: 2rem;
+}
+.login-card h2 {
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.login-sub {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Demo credentials panel */
+.demo-credentials {
+  margin-top: 1.4rem;
+  background: rgba(0, 210, 255, 0.06);
+  border: 1px solid rgba(0, 210, 255, 0.25);
+  border-radius: 0.85rem;
+  padding: 0.85rem 1rem;
+}
+.demo-credentials-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(164, 244, 253, 0.88);
+}
+.demo-credentials-tag {
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.46);
+}
+.demo-credentials-list {
+  margin: 0.7rem 0 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.demo-credentials-list > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.demo-credentials-list dt {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+.demo-credentials-list dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: #e6fbff;
+  overflow-wrap: anywhere;
+}
+.demo-fill {
+  margin-top: 0.8rem;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(0, 210, 255, 0.35);
+  background: rgba(0, 210, 255, 0.1);
+  color: #c9f8ff;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.demo-fill:hover { background: rgba(0, 210, 255, 0.18); border-color: rgba(0, 210, 255, 0.55); }
+.demo-fill:active { transform: scale(0.995); }
+
+/* ----------------------------------------------------------------- form */
+.login-form {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.login-field { display: flex; flex-direction: column; }
+.login-field .label { margin-bottom: 0.35rem; }
+
+.login-input-wrap { position: relative; display: flex; align-items: center; }
+.login-input-wrap .field-icon {
+  position: absolute;
+  left: 0.85rem;
+  width: 16px;
+  height: 16px;
+  color: rgba(255, 255, 255, 0.34);
+  pointer-events: none;
+}
+.login-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 2.6rem 0 2.4rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(8, 10, 14, 0.65);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+.login-input::placeholder { color: rgba(255, 255, 255, 0.28); }
+.login-input:focus {
+  border-color: rgba(0, 210, 255, 0.65);
+  box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.14);
+  background: rgba(10, 13, 18, 0.82);
+}
+.login-input[aria-invalid='true'] { border-color: rgba(251, 113, 133, 0.6); }
+.login-input.pulse { animation: fieldPulse 0.75s var(--ease); }
+@keyframes fieldPulse {
+  0% {
+    border-color: rgba(0, 210, 255, 0.9);
+    box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.5);
+  }
+  100% {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 12px rgba(0, 210, 255, 0);
+  }
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.45rem;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.password-toggle:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+.password-toggle svg { width: 16px; height: 16px; }
+
+.login-error {
+  margin-top: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.65rem;
+}
+.login-error[hidden] { display: none; }
+
+.login-submit {
+  width: 100%;
+  height: 46px;
+  margin-top: 1.15rem;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+.login-submit[disabled] { cursor: progress; opacity: 0.78; }
+.login-submit .chev { width: 15px; height: 15px; }
+
+.login-session {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(0, 210, 255, 0.22);
+  background: rgba(0, 210, 255, 0.06);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+.login-session[hidden] { display: none; }
+.login-session strong { color: rgba(255, 255, 255, 0.85); font-weight: 500; }
+.login-session-link { color: #a4f4fd; font-weight: 600; text-decoration: none; }
+.login-session-link:hover { text-decoration: underline; }
+
+.login-foot {
+  margin-top: 1.25rem;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.32);
+  text-align: center;
+}
+
+/* Shake on a rejected sign-in; removed after one run so it can retrigger. */
+.login-card.card-shake {
+  animation: cardShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes cardShake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-5px, 0, 0); }
+  40%, 60% { transform: translate3d(5px, 0, 0); }
+}
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 900px) {
+  .login-shell {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 2.25rem;
+    padding: 2.5rem 1.5rem 3rem;
+  }
+  .login-eyebrow { margin-top: 1.5rem; }
+  .login-headline { font-size: clamp(2.4rem, 9vw, 3.5rem); }
+  .login-status { margin-top: 1.25rem; }
+  .login-panel { width: 100%; max-width: 30rem; margin: 0 auto; }
+}
+
+@media (max-width: 640px) {
+  .login-shell { padding: 1.75rem 1rem 2.5rem; }
+  .login-card { padding: 1.5rem; border-radius: 1.2rem; }
+
+  .ticker-viewport {
+    height: 3.3rem;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .ticker-item {
+    height: 3.3rem;
+    line-height: 1.45;
+    padding: 0.35rem 0;
+    font-size: 0.9rem;
+    white-space: normal;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .demo-credentials-list dd { font-size: 0.72rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .type-reveal,
+  .login-status,
+  .login-panel {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .ticker-track { transition: none; }
+  .login-card.card-shake { animation: none; }
+  .login-input.pulse { animation: none; }
+}

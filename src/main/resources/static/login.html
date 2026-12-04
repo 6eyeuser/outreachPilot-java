@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in — OutreachPilot</title>
+    <meta
+      name="description"
+      content="Restricted demo workspace. Sign in with the demo account to explore OutreachPilot."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <script src="/js/auth.js?v=20261204e"></script>
+    <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin />
+    <link rel="dns-prefetch" href="https://d8j0ntlcm91z4.cloudfront.net" />
+    <link rel="stylesheet" href="/css/app.css?v=20261204e" />
+    <link rel="stylesheet" href="/css/login.css?v=20261204e" />
+  </head>
+  <body class="login-page">
+    <!-- Aura background: dual-buffer crossfade so the video never stops or hard-cuts.
+         Two stacked <video class="bg-vid"> elements crossfade every 1.2s. -->
+    <div class="fixed-bg-video" aria-hidden="true">
+      <video id="aura-bg-a" class="bg-vid is-active" autoplay muted playsinline preload="auto"
+             disablepictureinpicture disableremoteplayback
+             src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4"></video>
+      <video id="aura-bg-b" class="bg-vid" muted playsinline preload="auto"
+             disablepictureinpicture disableremoteplayback
+             src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4"></video>
+      <div class="bg-scrim"></div>
+    </div>
+
+    <svg class="aura-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="c3-noise">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
+          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0" />
+          <feComposite in2="SourceGraphic" operator="in" result="noise" />
+          <feBlend in="SourceGraphic" in2="noise" mode="multiply" />
+        </filter>
+      </defs>
+    </svg>
+    <script src="/js/bg-video.js?v=20261204e" defer></script>
+
+    <main class="login-shell">
+      <!-- Left: kinetic typography -->
+      <section class="login-showcase" aria-labelledby="login-headline">
+        <div class="login-brand-row">
+          <a class="brand login-brand" href="/login.html" aria-label="OutreachPilot">
+            <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M 0 128 C 70.692 128 128 185.308 128 256 L 64 256 C 64 220.654 35.346 192 0 192 Z M 256 192 C 220.654 192 192 220.654 192 256 L 128 256 C 128 185.308 185.308 128 256 128 Z M 128 0 C 128 70.692 70.692 128 0 128 L 0 64 C 35.346 64 64 35.346 64 0 Z M 192 0 C 192 35.346 220.654 64 256 64 L 256 128 C 185.308 128 128 70.692 128 0 Z" />
+            </svg>
+            <span class="brand-name">OutreachPilot</span>
+          </a>
+          <span class="login-badge">Demo Workspace</span>
+        </div>
+
+        <p class="login-eyebrow">Business development, without the busywork</p>
+
+        <h1 class="login-headline" id="login-headline">
+          <span class="type-mask">
+            <span class="type-reveal" style="--d: 0.15s">Your outreach.</span>
+          </span>
+          <span class="type-mask">
+            <span class="type-reveal" style="--d: 0.3s">
+              <span class="animate-shiny">Revitalized.</span>
+            </span>
+          </span>
+        </h1>
+
+        <div class="ticker-viewport" aria-hidden="true">
+          <div class="ticker-track" id="ticker-track">
+            <span class="ticker-item">Discover high-fit companies from public web data.</span>
+            <span class="ticker-item">Enrich leads with verified, source-backed facts.</span>
+            <span class="ticker-item">Draft concise emails with human-in-the-loop approval.</span>
+            <span class="ticker-item">Track real replies and meetings — never vanity opens.</span>
+          </div>
+        </div>
+        <p class="sr-only">
+          Discover high-fit companies from public web data. Enrich leads with verified,
+          source-backed facts. Draft concise emails with human-in-the-loop approval. Track
+          real replies and meetings — never vanity opens.
+        </p>
+
+        <div class="login-status">
+          <span class="status-pill"><span class="status-dot"></span>Robots.txt compliant</span>
+          <span class="status-pill"><span class="status-dot"></span>Human send gate</span>
+          <span class="status-pill"><span class="status-dot"></span>Demo allowlist active</span>
+        </div>
+      </section>
+
+      <!-- Right: liquid-glass sign in -->
+      <section class="login-panel" aria-labelledby="login-title">
+        <div class="liquid-glass login-card" id="login-card">
+          <h2 id="login-title">Sign in to OutreachPilot</h2>
+          <p class="login-sub">Restricted demo environment</p>
+
+          <div class="login-session" id="login-session" hidden>
+            <span>Already signed in as <strong>demo@outreachpilot.ai</strong></span>
+            <a class="login-session-link" id="login-continue" href="/index.html">Continue</a>
+          </div>
+
+          <div class="demo-credentials">
+            <div class="demo-credentials-head">
+              <span>Demo credentials</span>
+              <span class="demo-credentials-tag">Single account</span>
+            </div>
+            <dl class="demo-credentials-list">
+              <div>
+                <dt>Email</dt>
+                <dd>demo@outreachpilot.ai</dd>
+              </div>
+              <div>
+                <dt>Password</dt>
+                <dd>Outreach@2026</dd>
+              </div>
+            </dl>
+            <button class="demo-fill" id="demo-fill" type="button">Use demo credentials</button>
+          </div>
+
+          <form class="login-form" id="login-form" autocomplete="on">
+            <div class="login-field">
+              <label class="label" for="login-email">Email</label>
+              <div class="login-input-wrap">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+                <input
+                  class="login-input"
+                  id="login-email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="username"
+                  inputmode="email"
+                  spellcheck="false"
+                  placeholder="demo@outreachpilot.ai"
+                />
+              </div>
+            </div>
+
+            <div class="login-field">
+              <label class="label" for="login-password">Password</label>
+              <div class="login-input-wrap">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="11" width="16" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+                <input
+                  class="login-input"
+                  id="login-password"
+                  name="password"
+                  type="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="••••••••••"
+                />
+                <button class="password-toggle" id="password-toggle" type="button"
+                        aria-label="Show password" aria-pressed="false">
+                  <svg id="eye-show" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg id="eye-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" style="display: none">
+                    <path d="M9.9 4.24A10.9 10.9 0 0 1 12 4c6.5 0 10 8 10 8a18 18 0 0 1-2.16 3.19" />
+                    <path d="M6.61 6.61A18.1 18.1 0 0 0 2 12s3.5 8 10 8a10.9 10.9 0 0 0 5.39-1.61" />
+                    <path d="M2 2l20 20" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="notice notice-error login-error" id="login-error" role="alert" hidden></div>
+
+            <button class="pill-btn login-submit" id="login-submit" type="submit">
+              <span id="login-submit-label">Enter Workspace</span>
+              <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                   stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            </button>
+          </form>
+
+          <p class="login-foot">Demo build · Nothing sends without human approval.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/js/login.js?v=20261204e" defer></script>
+  </body>
+</html>
