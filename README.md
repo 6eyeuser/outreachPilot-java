@@ -57,6 +57,29 @@ AI drafting, and the Gmail OAuth client. `GOOGLE_REFRESH_TOKEN` is still empty, 
 sending stays `gmail_not_configured` until you run `node scripts/gmail-auth.mjs`
 and paste the printed token in.
 
+## Deploy
+
+The app ships with a `Dockerfile` and a `render.yaml` blueprint, so it runs on any
+container host with Postgres. Render is the chosen host: a Docker web service plus a
+managed Postgres, both from the blueprint.
+
+1. Push this repo to GitHub.
+2. In Render: **New → Blueprint**, pick the repo, and apply `render.yaml`.
+3. Fill the prompted values: `APP_BASE_URL` (the service URL, e.g.
+   `https://outreachpilot.onrender.com`), `TEST_ALLOWLIST`, and any provider keys.
+4. Wait for `/api/health` to pass. The schema and seed data apply on first start.
+
+The container binds `0.0.0.0` and reads `PORT`; `DATABASE_URL` comes from the managed
+database. Local runs keep the loopback default (`127.0.0.1:8080`).
+
+Notes:
+
+- Set `DEMO_MODE=false` and fill the Gmail values only when you intend to send mail.
+- The free Render Postgres is deleted after 30 days. Move to a paid plan to keep data.
+- The free web service sleeps when idle. The first request after a pause is slow.
+- Provider keys stay server-side. Do not commit `.env.local`; set the same names as
+  Render environment variables.
+
 ## Configuration (all optional)
 
 | Variable | Without it |

@@ -1,6 +1,7 @@
 target/
 .data/
 .env.local
+.jdk/
 *.log
 .idea/
 *.iml
