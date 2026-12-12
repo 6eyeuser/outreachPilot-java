@@ -1,6 +1,7 @@
 # OutreachPilot (Java + Spring Boot)
 
-An AI business development copilot: type an industry → find companies → enrich and score
+An AI business development copilot Live link https://outreachpilot-ioba.onrender.com/login.html?next=%2F
+type an industry → find companies → enrich and score
 leads → draft research-based cold emails with Grok → approve and send via Gmail → track
 replies, follow-ups and pipeline.
 
